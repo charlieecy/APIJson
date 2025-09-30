@@ -73,6 +73,9 @@ Pero debemos tener en cuenta que no necesitamos todos los campos que existen a n
 - El servicio debe interactuar con una base de datos embebida (H2, SQLite, etc.) para el almacenamiento local.
 - El servicio debe interactuar con la API REST para el almacenamiento remoto.
 - El servicio debe manejar errores y excepciones de manera adecuada, proporcionando mensajes claros y útiles.
+- El servicio debe permitir la configuración de la URL de la API REST de forma externa (por ejemplo, a través de un archivo de propiedades o variables de entorno), así como la cache y las credenciales si fueran necesarias y de la tasa de refresco de consultas a la API REST.
+- Debe haber un sistema de notificaciones que avise del refresco de la base de datos embebida, así como de de las operaciones de creación, actualización y eliminación de usuarios.
+- Debe haber un sistema de logging que registre las operaciones realizadas y los errores ocurridos en los últimos 7 días.
 
 ![img](../images/remote_repository.jpg)
 
@@ -94,5 +97,7 @@ Pero debemos tener en cuenta que no necesitamos todos los campos que existen a n
 - Debes crear todos los DTOs (request y response de las llamadas que necesites), entidades y mapeos necesarios con el modelo.
 - Debes dejar claro los errores de dominio y cómo los manejas.
 - Debes testear el servicio con pruebas unitarias y de integración.
+- Debes testear el repositorio remoto con pruebas unitarias y de integración.
+- Debes testear el repositorio local con pruebas unitarias y de integración (opcional).
 - Debes documentar el código y el diseño del servicio.
 - Debes usar un sistema de control de versiones (Git) y alojar el proyecto en un repositorio remoto (GitHub, GitLab, etc.).
