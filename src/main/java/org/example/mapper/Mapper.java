@@ -1,0 +1,48 @@
+package org.example.mapper;
+
+import org.example.dao.UserEntity;
+import org.example.models.User;
+
+import java.time.LocalDateTime;
+
+/**
+ * Clase que transforma los objetos entre los distintos modelos de datos usados en el programa.
+ */
+public class Mapper {
+
+    /**
+     * Transforma un UserEntity en User.
+     * @param entity la entidad a transformar.
+     * @return la entidad transformada a modelo.
+     * @see (User)
+     * @see (UserEntity)
+     */
+    public User entityToUser(UserEntity entity) {
+        User user = new User(
+                entity.getId(),
+                entity.getName(),
+                entity.getUsername(),
+                entity.getEmail()
+        );
+        return user;
+    }
+
+    /**
+     * Transforma un User en UserEntity.
+     * @param user el modelo a transformar.
+     * @return el modelo transformado a entidad.
+     * @see (User)
+     * @see (UserEntity)
+     */
+    public UserEntity userToEntity(User user) {
+        UserEntity entity = new UserEntity(
+                user.getId(),
+                user.getName(),
+                user.getUsername(),
+                user.getEmail(),
+                LocalDateTime.now(),
+                LocalDateTime.now()
+        );
+        return entity;
+    }
+}
