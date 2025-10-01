@@ -17,7 +17,7 @@ public class Mapper {
      * @see (User)
      * @see (UserEntity)
      */
-    public User entityToUser(UserEntity entity) {
+    public static User entityToUser(UserEntity entity) {
         User user = new User(
                 entity.getId(),
                 entity.getName(),
@@ -34,7 +34,7 @@ public class Mapper {
      * @see (User)
      * @see (UserEntity)
      */
-    public UserEntity userToEntity(User user) {
+    public static UserEntity userToEntity(User user) {
         UserEntity entity = new UserEntity(
                 user.getId(),
                 user.getName(),

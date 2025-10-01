@@ -1,6 +1,8 @@
 package org.example.database;
 
 import org.example.config.Config;
+import org.example.dao.UserDao;
+import org.example.models.User;
 import org.jdbi.v3.core.Jdbi;
 import org.jdbi.v3.sqlobject.SqlObjectPlugin;
 import org.slf4j.Logger;
@@ -48,6 +50,16 @@ public class JDBIManager {
             instance = new JDBIManager();
         }
         return instance;
+    }
+
+    /**
+     * Obtiene un DAO de usuarios a demanda usando JDBI.
+     * @see UserDao
+     * @return Una implementación dinámica de UserDao
+     */
+    public UserDao getUserDao() {
+        logger.debug("JDBI: Obteniendo DAO de usuarios.");
+        return jdbi.onDemand(UserDao.class);
     }
 
     /**

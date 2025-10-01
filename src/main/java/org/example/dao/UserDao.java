@@ -56,6 +56,6 @@ public interface UserDao {
      * @return 1 en caso de que se borre correctamente, 0 en caso contrario.
      */
     @SqlUpdate("DELETE FROM users WHERE id = :id")
-    int delete(@Bind("id") long id);
+    int deleteById(@Bind("id") long id);
 
 }
