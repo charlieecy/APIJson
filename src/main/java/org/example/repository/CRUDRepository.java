@@ -1,5 +1,8 @@
 package org.example.repository;
 
+import io.reactivex.rxjava3.core.Maybe;
+import io.reactivex.rxjava3.core.Single;
+
 import java.util.List;
 import java.util.Optional;
 
@@ -9,9 +12,9 @@ import java.util.Optional;
  * @param <ID> tipo del id de cada objeto.
  */
 public interface CRUDRepository<T, ID> {
-    List<T> getAll();
-    Optional<T> getById(ID id);
-    Optional<T> save(T user);
-    Optional<T> update(T user);
-    Optional<T> deleteById(ID id);
+    Single<List<T>> getAll();
+    Maybe<T> getById(ID id);
+    Single<T> save(T user);
+    Single<T> update(T user);
+    Single<T> deleteById(ID id);
 }

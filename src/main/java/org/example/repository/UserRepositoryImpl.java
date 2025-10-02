@@ -1,15 +1,20 @@
 package org.example.repository;
 
+import io.reactivex.rxjava3.core.Maybe;
+import io.reactivex.rxjava3.core.Single;
 import org.example.dao.UserDao;
 import org.example.dao.UserEntity;
 import org.example.database.JDBIManager;
+import org.example.exceptions.DatabaseException;
 import org.example.mapper.Mapper;
 import org.example.models.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.util.List;
 import java.util.Optional;
+
+import static io.reactivex.rxjava3.core.Single.just;
+
 
 /**
  * Implementación del repositorio de usuarios, encargado de realizar las operaciones CRUD con respecto
@@ -32,91 +37,103 @@ public class UserRepositoryImpl implements UserRepository {
      * @see Mapper
      */
     @Override
-    public List<User> getAll() {
+    public Single<List<User>> getAll() {
         logger.debug("REPOSITORY: Obteniendo todos los usuarios.");
-        return userDao.getAll().stream()
+        List<User> userList = userDao.getAll()
+                .stream()
                 .map(Mapper::entityToUser)
                 .toList();
+        return just(userList);
+
     }
 
     /**
      * Busca un usuario por id en la base de datos local.
      * @param id id del usuario a buscar.
-     * @return El usuario en caso de encontrarlo, null en caso contrario
+     * @return El usuario en caso de encontrarlo, un Maybe vacío en caso contrario
      * @see UserDao
      * @see User
      * @see UserEntity
      * @see Mapper
      */
     @Override
-    public Optional<User> getById(Long id) {
+    public Maybe<User> getById(Long id) {
         logger.debug("REPOSITORY: Obteniendo usuario con id: {}", id);
 
-        return userDao.getById(id)
-                .map(Mapper::entityToUser);
+        Optional<UserEntity> userEntity = userDao.getById(id);
+
+        if (userEntity.isPresent()){
+            return  Maybe.just(Mapper.entityToUser(userEntity.get()));
+        }
+
+        return Maybe.empty();
+
     }
 
     /**
      * Guarda un usuario en la base de datos local.
      * @param user el usuario a guardar.
-     * @return el usuario guardado o null en caso de no haber podido guardarlo.
+     * @return el usuario guardado o un Single de DatabaseException en caso de no haber podido guardarlo.
      * @see UserDao
      * @see User
      * @see UserEntity
      * @see Mapper
+     * @see DatabaseException
      */
     @Override
-    public Optional<User> save(User user) {
+    public Single<User> save(User user) {
         logger.debug("REPOSITORY: Salvando usuario: {}", user);
         UserEntity userEntity = Mapper.userToEntity(user);
 
         if (userDao.save(userEntity) == 1) {
-            return Optional.of(user);
-        } else {
-            return Optional.empty();
+            return Single.just(Mapper.entityToUser(userEntity));
         }
+
+        return Single.error(() -> new DatabaseException("Error en la base de datos, no se ha podido guardar el usuario."));
+
     }
 
     /**
      * Actualiza un usuario en la base de datos local.
      * @param user el usuario a actualizar.
-     * @return el usuario actualizado o null en caso de no haber podido actualizarlo.
+     * @return el usuario actualizado o un Single de DatabaseException en caso de no haber podido actualizarlo.
      * @see UserDao
      * @see User
      * @see UserEntity
      * @see Mapper
+     * @see DatabaseException
      */
     @Override
-    public Optional<User> update(User user) {
+    public Single<User> update(User user) {
 
         Optional<UserEntity> userToUpdate = userDao.getById(user.getId());
 
         if (userToUpdate.isPresent() && userDao.update(Mapper.userToEntity(user)) == 1) {
-            return Optional.of(user);
+            return Single.just(Mapper.entityToUser(userToUpdate.get()));
         } else  {
-            return Optional.empty();
+            return Single.error(() -> new DatabaseException("Error en la base de datos, no se ha podido actualizar el usuario."));
         }
     }
 
     /**
      * Elimina un usuario en la base de datos local.
      * @param id id del usuario a eliminar.
-     * @return el usuario eliminado o null en caso de no haber podido eliminarlo.
+     * @return el usuario eliminado o un Single de DatabaseException en caso de no haber podido eliminarlo.
      * @see UserDao
      * @see User
      * @see UserEntity
      * @see Mapper
+     * @see DatabaseException
      */
     @Override
-    public Optional<User> deleteById(Long id) {
+    public Single<User> deleteById(Long id) {
 
         Optional<UserEntity> userToDelete = userDao.getById(id);
 
         if (userToDelete.isPresent() && userDao.deleteById(id) == 1) {
-            User deletedUser = Mapper.entityToUser(userToDelete.get());
-            return Optional.of(deletedUser);
+            return Single.just(Mapper.entityToUser(userToDelete.get()));
         } else {
-            return Optional.empty();
+            return Single.error(() -> new DatabaseException("Error en la base de datos, no se ha podido borrar el usuario."));
         }
 
     }
