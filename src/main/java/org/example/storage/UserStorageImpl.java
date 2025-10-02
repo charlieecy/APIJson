@@ -5,7 +5,6 @@ import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.example.exceptions.StorageException;
 import org.example.models.User;
-import org.example.repository.UserRepositoryImpl;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -21,7 +20,7 @@ import java.util.List;
  */
 public class UserStorageImpl implements UserStorage {
 
-    private final Logger logger = LoggerFactory.getLogger(UserRepositoryImpl.class);
+    private final Logger logger = LoggerFactory.getLogger(UserStorageImpl.class);
 
     /**
      * Escribe en un fichero .json la lista de usuarios que hay almacenados en la base de datos.
