@@ -2,6 +2,7 @@ package org.example.mapper;
 
 import org.example.dao.UserEntity;
 import org.example.models.User;
+import org.example.rest.UserApiEntity;
 
 import java.time.LocalDateTime;
 
@@ -44,5 +45,25 @@ public class Mapper {
                 LocalDateTime.now()
         );
         return entity;
+    }
+
+    public static User jsonToUser (UserApiEntity userApiEntity){
+        User user = new User(
+                userApiEntity.getId(),
+                userApiEntity.getName(),
+                userApiEntity.getUsername(),
+                userApiEntity.getEmail()
+        );
+        return user;
+    }
+
+    public static UserApiEntity userToJson (User user){
+        UserApiEntity userApiEntity = new UserApiEntity(
+                user.getId(),
+                user.getName(),
+                user.getUsername(),
+                user.getEmail()
+        );
+        return userApiEntity;
     }
 }
