@@ -86,4 +86,10 @@ public class Config {
         return Boolean.parseBoolean(properties.getProperty("database.init.tables"));
     }
 
+    public String getApiURL(){
+        logger.debug("CONFIG: Obteniendo URL de la API del archivo de propiedades");
+
+        return properties.getProperty("api.url");
+    }
+
 }

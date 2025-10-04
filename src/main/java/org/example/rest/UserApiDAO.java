@@ -1,6 +1,5 @@
 package org.example.rest;
 
-import org.example.models.User;
 import retrofit2.Call;
 import retrofit2.http.*;
 

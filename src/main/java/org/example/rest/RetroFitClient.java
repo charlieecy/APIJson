@@ -23,7 +23,7 @@ public class RetroFitClient {
             if (retrofit == null) { //Patrón Singleton
                 retrofit = new Retrofit.Builder()
                         .baseUrl(baseUrl) //Establecemos la URL base de la API, todas las peticiones que se hagan empiezan así
-                        .addConverterFactory(JacksonConverterFactory.create()) //Le agregamos el mapeador de JSON a modelo
+                        .addConverterFactory(JacksonConverterFactory.create()) //Le agregamos el mapeador de JSON a entidad
                         .addCallAdapterFactory(RxJava3CallAdapterFactory.create()) // Le agregamos RxJava
                         .build();
             }
