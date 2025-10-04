@@ -2,6 +2,7 @@ plugins {
     id("java")
     // Lombok
     id("io.freefair.lombok") version "8.10.2" // Plugin para integrar Lombok con Gradle
+    kotlin("jvm")
 }
 
 group = "org.example"
@@ -58,9 +59,13 @@ dependencies {
 
     // Cache caffeine
     implementation("com.github.ben-manes.caffeine:caffeine:3.2.2")
+    implementation(kotlin("stdlib-jdk8"))
 
 }
 
 tasks.test {
     useJUnitPlatform()
+}
+kotlin {
+    jvmToolchain(21)
 }

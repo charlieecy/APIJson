@@ -92,4 +92,15 @@ public class Config {
         return properties.getProperty("api.url");
     }
 
+    public long getCacheSize() {
+        logger.debug("CONFIG: Obteniendo tamaño de la caché del archivo de propiedades");
+
+        return Long.parseLong(properties.getProperty("cache.size"));
+    }
+
+    public long getCacheExpirationTime() {
+        logger.debug("CONFIG: Obteniendo tiempo de expiración de la caché del archivo de propiedades");
+
+        return Long.parseLong(properties.getProperty("cache.expiration.time"));
+    }
 }
