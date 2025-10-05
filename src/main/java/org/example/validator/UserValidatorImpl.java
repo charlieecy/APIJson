@@ -18,7 +18,7 @@ public class UserValidatorImpl implements UserValidator {
      * @throws ValidationException en caso de no cumplir con alguna de las normas de validación.
      */
     @Override
-    public void validate(User user) throws ValidationException {
+    public boolean validate(User user) throws ValidationException {
         if (user.getId() < 1){
             logger.error("VALIDATOR: El id no puede ser menor a 1");
             throw new ValidationException("El id no puede ser menor a 1");
@@ -39,5 +39,6 @@ public class UserValidatorImpl implements UserValidator {
             throw new ValidationException("El correo electrónico no puede estar vacío ni tener más de 100 caracteres");
         }
 
+        return true;
     }
 }

@@ -8,5 +8,5 @@ import org.example.exceptions.ValidationException;
  * @see ValidationException
  */
 public interface Validator<T> {
-    void validate(T user) throws ValidationException;
+    boolean validate(T user) throws ValidationException;
 }

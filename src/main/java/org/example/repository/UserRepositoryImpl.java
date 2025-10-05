@@ -2,6 +2,7 @@ package org.example.repository;
 
 import io.reactivex.rxjava3.core.Maybe;
 import io.reactivex.rxjava3.core.Single;
+import lombok.AllArgsConstructor;
 import org.example.dao.UserDao;
 import org.example.dao.UserEntity;
 import org.example.database.JDBIManager;
@@ -24,9 +25,12 @@ import static io.reactivex.rxjava3.core.Single.just;
  * @see org.example.dao.UserDao
  */
 public class UserRepositoryImpl implements UserRepository {
-
     private final Logger logger = LoggerFactory.getLogger(UserRepositoryImpl.class);
-    private final UserDao userDao = JDBIManager.getInstance().getUserDao();
+    private final UserDao userDao;
+
+    public UserRepositoryImpl(UserDao userDao) {
+        this.userDao = userDao;
+    }
 
     /**
      * Busca todos los usuarios en la base de datos local.

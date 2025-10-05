@@ -1,8 +1,10 @@
 package org.example.rest;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * Clase que representa el modelo de usuario, para poder enlazar (bind) los datos que
@@ -10,6 +12,8 @@ import lombok.Data;
  */
 @Data
 @AllArgsConstructor
+@NoArgsConstructor //Jackson necesita un constructor vacío para poder deserializar
+@JsonIgnoreProperties(ignoreUnknown = true) //Para ignorar los campos que sí están en el JSON pero no en nuestro modelo
 public class UserApiEntity {
 
     @JsonProperty("id")

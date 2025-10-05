@@ -10,5 +10,5 @@ import org.example.models.User;
  * @see ValidationException
  */
 public interface UserValidator extends Validator<User> {
-    void validate(User user) throws ValidationException;
+    boolean validate(User user) throws ValidationException;
 }

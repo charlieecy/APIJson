@@ -14,8 +14,12 @@ import org.slf4j.LoggerFactory;
 import java.util.List;
 
 public class UserApiRepositoryImpl implements UserRepository {
-    private final UserApiDAO userApiDAO = RetroFitClient.getClient(Config.getInstance().getApiURL()).create(UserApiDAO.class);
+    private final UserApiDAO userApiDAO;
     private final Logger logger = LoggerFactory.getLogger(UserApiRepositoryImpl.class);
+
+    public UserApiRepositoryImpl(UserApiDAO userApiDAO){
+        this.userApiDAO = userApiDAO;
+    }
 
 
     @Override
@@ -39,7 +43,7 @@ public class UserApiRepositoryImpl implements UserRepository {
                     .toList());
 
         } catch (Exception e) {
-            logger.error("APIRepository: Error en la API al buscar todos los usuarios", e.getMessage());
+            logger.error("APIRepository: Error en la API al buscar todos los usuarios {}", e.getMessage());
             return Single.error(e);
         }
     }

@@ -19,14 +19,14 @@ public class UserServiceImpl implements UserService {
     private final Logger logger = LoggerFactory.getLogger(UserServiceImpl.class);
 
     private final UserRepositoryImpl localRepository;
-    private final UserApiRepositoryImpl apiRepository;
+    private final UserApiRepositoryImpl remoteRepository;
     private final Cache<Long, User> cache;
     private final UserValidatorImpl validator;
     private final UserStorageImpl storage;
 
-    public UserServiceImpl(UserRepositoryImpl localRepository, UserApiRepositoryImpl apiRepository, Cache<Long, User> cache, UserValidatorImpl validator, UserStorageImpl storage) {
+    public UserServiceImpl(UserRepositoryImpl localRepository, UserApiRepositoryImpl remoteRepository, Cache<Long, User> cache, UserValidatorImpl validator, UserStorageImpl storage) {
         this.localRepository = localRepository;
-        this.apiRepository = apiRepository;
+        this.remoteRepository = remoteRepository;
         this.cache = cache;
         this.validator = validator;
         this.storage = storage;
@@ -44,7 +44,7 @@ public class UserServiceImpl implements UserService {
                         return Single.just(localUsers);
                     } else {
                         // Si la base de datos local está vacía, consultamos la API
-                        return apiRepository.getAll()
+                        return remoteRepository.getAll()
                                 .flatMap(remoteUsers -> {
                                     if (!remoteUsers.isEmpty()) {
                                         // Guardamos los usuarios obtenidos en la base de datos local
@@ -73,7 +73,7 @@ public class UserServiceImpl implements UserService {
 
         var repoUser =  localRepository.getById(id) //Si no, buscamos en el repositorio local
                 .doOnSuccess(user -> cache.put(id, user))   //En caso de encontrarlo, lo guardamos en la caché y localUser toma el valor de Maybe.just(usuarioEncontradoEnLocal)
-                .switchIfEmpty(apiRepository.getById(id))   //Si no está en local, lo buscamos en el repositorio remoto
+                .switchIfEmpty(remoteRepository.getById(id))   //Si no está en local, lo buscamos en el repositorio remoto
                 .doOnSuccess(user -> {  //En caso de encontrarlo, lo guardamos en local y en la caché y localUser toma el valor de Maybe.just(usuarioEncontradoEnAPI)
                     localRepository.save(user);
                     cache.put(id, user);
@@ -88,37 +88,47 @@ public class UserServiceImpl implements UserService {
     public Single<User> save(User user) {
         logger.debug("SERVICE: Guardando usuario");
 
-        var savedUser = apiRepository.save(user)    //Intentamos guardar el usuario en remoto
-                .doOnSuccess(apiUser -> {   //En caso de éxito,
-                    localRepository.save(apiUser);  //Lo guardamos en local (ya con el id que nos ha generado la API)
-                    cache.put(apiUser.getId(), apiUser);    //Y lo guardamos en la caché
-                }).doOnError(error -> { //En caso de que falle,
-                    logger.error("No se ha podido guardar el usuario", error);  //Lanzamos un error
-                });
+        try {
+            validator.validate(user);
+            var savedUser = remoteRepository.save(user)    //Intentamos guardar el usuario en remoto
+                    .doOnSuccess(apiUser -> {//En caso de éxito,
+                        localRepository.save(apiUser);  //Lo guardamos en local (ya con el id que nos ha generado la API)
+                        cache.put(apiUser.getId(), apiUser);    //Y lo guardamos en la caché
+                    }).doOnError(error -> { //En caso de que falle,
+                        logger.error("No se ha podido guardar el usuario", error);  //Lanzamos un error
+                    });
 
-        return savedUser;
+            return savedUser;
+        }catch (UserException ex) {
+            return Single.error(ex);
+        }
     }
 
     @Override
     public Single<User> update(User user) {
         logger.debug("SERVICE: Actualizando usuario");
 
-        var updatedUser = apiRepository.update(user) //Intentamos guardar el usuario en remoto
-                .doOnSuccess(apiUser -> {   //En caso de éxito,
-                    localRepository.update(apiUser);    //Lo actualizamos en local
-                    cache.put(apiUser.getId(), apiUser);    // Y lo actualizamos en la caché
-                }).doOnError(error -> { //En caso de que falle,
-                    logger.error("No se ha podido actualizar el usuario", error);   //Lanzamos un error
-                });
+        try {
+            validator.validate(user);
+            var updatedUser = remoteRepository.update(user) //Intentamos guardar el usuario en remoto
+                    .doOnSuccess(apiUser -> {   //En caso de éxito,
+                        localRepository.update(apiUser);    //Lo actualizamos en local
+                        cache.put(apiUser.getId(), apiUser);    // Y lo actualizamos en la caché
+                    }).doOnError(error -> { //En caso de que falle,
+                        logger.error("No se ha podido actualizar el usuario", error);   //Lanzamos un error
+                    });
 
-        return updatedUser;
+            return updatedUser;
+        }catch (UserException ex ) {
+            return Single.error(ex);
+        }
     }
 
     @Override
     public Single<User> deleteById(Long id) {
         logger.debug("SERVICE: Eliminando usuario");
 
-        var deletedUser = apiRepository.deleteById(id)
+        var deletedUser = remoteRepository.deleteById(id)
                 .doOnSuccess(apiUser -> {
                     localRepository.deleteById(apiUser.getId());
                     cache.invalidate(apiUser.getId());
@@ -139,20 +149,25 @@ public class UserServiceImpl implements UserService {
         logger.debug("SERVICE: Refrescando la base de datos local");
 
         localRepository.deleteAll();
-
-        return apiRepository.getAll().map(remoteUsers -> {
-            for (User user : remoteUsers) {
-                localRepository.save(user);
-            }
-            return true;
-        })
-                .onErrorReturn( error -> {
-                            logger.error(error.getMessage());
-                            return false;
+        return remoteRepository.getAll()
+                .map(users -> {
+                    for(User user : users) {    //De esta forma, si salta una excepción de validación en alguno de los
+                        try {                   //usuarios, el bucle for que recorre la lista no se para.
+                            validator.validate(user);
+                            localRepository.save(user);
                         }
-                );
-        }
-
+                        catch (Exception e){
+                            logger.error(e.getMessage());
+                        }
+                    }
+                    return true;
+                })
+                .onErrorReturn(error ->{
+                    logger.error(error.getMessage());
+                    return false;
+                });
 
     }
+
+}
 
