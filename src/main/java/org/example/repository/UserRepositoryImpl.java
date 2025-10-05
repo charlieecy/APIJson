@@ -39,11 +39,17 @@ public class UserRepositoryImpl implements UserRepository {
     @Override
     public Single<List<User>> getAll() {
         logger.debug("REPOSITORY: Obteniendo todos los usuarios.");
-        List<User> userList = userDao.getAll()
-                .stream()
-                .map(Mapper::entityToUser)
-                .toList();
-        return just(userList);
+
+        try {
+
+            List<User> userList = userDao.getAll()
+                    .stream()
+                    .map(Mapper::entityToUser)
+                    .toList();
+            return just(userList);
+        } catch (Exception ex) {
+            return Single.error(ex);
+        }
 
     }
 
@@ -60,13 +66,18 @@ public class UserRepositoryImpl implements UserRepository {
     public Maybe<User> getById(Long id) {
         logger.debug("REPOSITORY: Obteniendo usuario con id: {}", id);
 
-        Optional<UserEntity> userEntity = userDao.getById(id);
+        try {
 
-        if (userEntity.isPresent()){
-            return  Maybe.just(Mapper.entityToUser(userEntity.get()));
+            Optional<UserEntity> userEntity = userDao.getById(id);
+
+            if (userEntity.isPresent()) {
+                return Maybe.just(Mapper.entityToUser(userEntity.get()));
+            }
+
+            return Maybe.empty();
+        } catch (Exception ex) {
+            return Maybe.error(ex);
         }
-
-        return Maybe.empty();
 
     }
 
@@ -83,13 +94,18 @@ public class UserRepositoryImpl implements UserRepository {
     @Override
     public Single<User> save(User user) {
         logger.debug("REPOSITORY: Salvando usuario: {}", user);
-        UserEntity userEntity = Mapper.userToEntity(user);
 
-        if (userDao.save(userEntity) == 1) {
-            return Single.just(Mapper.entityToUser(userEntity));
+        try {
+            UserEntity userEntity = Mapper.userToEntity(user);
+
+            if (userDao.save(userEntity) == 1) {
+                return Single.just(Mapper.entityToUser(userEntity));
+            }
+
+            return Single.error(() -> new DatabaseException("Error en la base de datos, no se ha podido guardar el usuario."));
+        } catch (Exception e) {
+            return Single.error(e);
         }
-
-        return Single.error(() -> new DatabaseException("Error en la base de datos, no se ha podido guardar el usuario."));
 
     }
 
@@ -105,13 +121,19 @@ public class UserRepositoryImpl implements UserRepository {
      */
     @Override
     public Single<User> update(User user) {
+        logger.debug("REPOSITORY: Actualizando usuario: {}", user);
 
-        Optional<UserEntity> userToUpdate = userDao.getById(user.getId());
+        try {
 
-        if (userToUpdate.isPresent() && userDao.update(Mapper.userToEntity(user)) == 1) {
-            return Single.just(Mapper.entityToUser(userToUpdate.get()));
-        } else  {
-            return Single.error(() -> new DatabaseException("Error en la base de datos, no se ha podido actualizar el usuario."));
+            Optional<UserEntity> userToUpdate = userDao.getById(user.getId());
+
+            if (userToUpdate.isPresent() && userDao.update(Mapper.userToEntity(user)) == 1) {
+                return Single.just(Mapper.entityToUser(userToUpdate.get()));
+            } else {
+                return Single.error(() -> new DatabaseException("Error en la base de datos, no se ha podido actualizar el usuario."));
+            }
+        } catch (Exception e) {
+            return Single.error(e);
         }
     }
 
@@ -127,14 +149,29 @@ public class UserRepositoryImpl implements UserRepository {
      */
     @Override
     public Single<User> deleteById(Long id) {
+        logger.debug("REPOSITORY: Borrando usuario con id: {}", id);
 
-        Optional<UserEntity> userToDelete = userDao.getById(id);
+        try {
+            Optional<UserEntity> userToDelete = userDao.getById(id);
 
-        if (userToDelete.isPresent() && userDao.deleteById(id) == 1) {
-            return Single.just(Mapper.entityToUser(userToDelete.get()));
-        } else {
-            return Single.error(() -> new DatabaseException("Error en la base de datos, no se ha podido borrar el usuario."));
+            if (userToDelete.isPresent() && userDao.deleteById(id) == 1) {
+                return Single.just(Mapper.entityToUser(userToDelete.get()));
+            } else {
+                return Single.error(() -> new DatabaseException("Error en la base de datos, no se ha podido borrar el usuario."));
+            }
+        } catch (Exception e) {
+            return Single.error(e);
         }
 
+    }
+
+    public Single<Integer> deleteAll() {
+        logger.debug("REPOSITORY: Eliminando todos los usuarios");
+
+        try {
+            return Single.just(userDao.deleteAll());
+        } catch (Exception e) {
+            return Single.error(e);
+        }
     }
 }

@@ -58,4 +58,11 @@ public interface UserDao {
     @SqlUpdate("DELETE FROM users WHERE id = :id")
     int deleteById(@Bind("id") long id);
 
+    /**
+     * Sentencia SQL para borrar todos los usuarios de la base de datos.
+     * @return el número de filas de la tabla users borradas.
+     */
+    @SqlUpdate("DELETE * FROM users")
+    int deleteAll();
+
 }

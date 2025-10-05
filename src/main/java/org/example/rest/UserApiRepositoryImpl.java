@@ -40,7 +40,7 @@ public class UserApiRepositoryImpl implements UserRepository {
 
         } catch (Exception e) {
             logger.error("APIRepository: Error en la API al buscar todos los usuarios", e.getMessage());
-            throw new RuntimeException("Error en la API al buscar todos los usuarios: {}" + e.getMessage());
+            return Single.error(e);
         }
     }
 
@@ -68,7 +68,7 @@ public class UserApiRepositoryImpl implements UserRepository {
 
         }  catch (Exception e) {
             logger.error("APIRepository: Error en la API al buscar el usuario con id {}: {}", id, e.getMessage());
-            throw new RuntimeException("Error en la API al buscar el usuario con id: " + id);
+            return Maybe.empty();
         }
     }
 
@@ -85,9 +85,10 @@ public class UserApiRepositoryImpl implements UserRepository {
             }
 
             return Single.just(Mapper.jsonToUser(response.body()));
+
         } catch (Exception e) {
             logger.error("APIRepository: Error en la API al guardar un usuario: {}", e.getMessage());
-            throw new RuntimeException("Error en la API al guardar un usuario: {}" + e.getMessage());
+            return Single.error(e);
         }
     }
 
@@ -116,7 +117,7 @@ public class UserApiRepositoryImpl implements UserRepository {
 
         } catch (Exception e) {
             logger.error("APIRepository: Error en la API al actualizar el usuario {}", e.getMessage());
-            throw new RuntimeException("Error en la API al actualizar el usuario" + e.getMessage());
+            return Single.error(e);
         }
     }
 
@@ -145,7 +146,7 @@ public class UserApiRepositoryImpl implements UserRepository {
             }
         } catch (Exception e) {
             logger.error("APIRepository: Error en la API al eliminar el usuario {}", e.getMessage());
-            throw new RuntimeException("Error en la API al eliminar el usuario"  + e.getMessage());
+            return Single.error(e);
         }
     }
 }

@@ -1,51 +1,158 @@
 package org.example.service;
 
+import com.github.benmanes.caffeine.cache.Cache;
 import io.reactivex.rxjava3.core.Maybe;
 import io.reactivex.rxjava3.core.Single;
 import org.example.exceptions.StorageException;
+import org.example.exceptions.UserException;
 import org.example.models.User;
-import org.example.repository.UserRepository;
 import org.example.repository.UserRepositoryImpl;
 import org.example.rest.UserApiRepositoryImpl;
+import org.example.storage.UserStorageImpl;
+import org.example.validator.UserValidatorImpl;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.List;
 
 public class UserServiceImpl implements UserService {
-    private final UserRepositoryImpl localRepository;
-    private final UserApiRepositoryImpl apiRepository;
-    
-
     private final Logger logger = LoggerFactory.getLogger(UserServiceImpl.class);
 
-    @Override
-    public Single<List<User>> getAll() {
-        return null;
+    private final UserRepositoryImpl localRepository;
+    private final UserApiRepositoryImpl apiRepository;
+    private final Cache<Long, User> cache;
+    private final UserValidatorImpl validator;
+    private final UserStorageImpl storage;
+
+    public UserServiceImpl(UserRepositoryImpl localRepository, UserApiRepositoryImpl apiRepository, Cache<Long, User> cache, UserValidatorImpl validator, UserStorageImpl storage) {
+        this.localRepository = localRepository;
+        this.apiRepository = apiRepository;
+        this.cache = cache;
+        this.validator = validator;
+        this.storage = storage;
     }
 
     @Override
-    public Maybe<User> getById(Long aLong) {
-        return null;
+    public Single<List<User>> getAll() {
+        logger.debug("SERVICE: Obteniendo todos los usuarios");
+
+        // Obtenemos los usuarios desde la base de datos local
+        return localRepository.getAll()
+                .flatMap(localUsers -> {
+                    if (!localUsers.isEmpty()) {
+                        // Si la base de datos local ya tiene usuarios, los devolvemos directamente
+                        return Single.just(localUsers);
+                    } else {
+                        // Si la base de datos local está vacía, consultamos la API
+                        return apiRepository.getAll()
+                                .flatMap(remoteUsers -> {
+                                    if (!remoteUsers.isEmpty()) {
+                                        // Guardamos los usuarios obtenidos en la base de datos local
+                                        remoteUsers.forEach(localRepository::save);
+                                        logger.info("Usuarios cargados desde la API y guardados en la base de datos local");
+                                    }
+                                    // Devolvemos la lista obtenida desde la API (aunque esté vacía)
+                                    return Single.just(remoteUsers);
+                                });
+                    }
+                })
+                .onErrorResumeNext(error -> {
+                    // Capturamos cualquier error de la base de datos o de la API y lo transformamos en UserException
+                    logger.error("Error al obtener los usuarios", error);
+                    return Single.error(new UserException("Error al obtener los usuarios"));
+                });
+    }
+
+
+    @Override
+    public Maybe<User> getById(Long id) {
+        var cacheUser = cache.getIfPresent(id);
+        if (cacheUser != null) {
+            return Maybe.just(cacheUser);   //Si está en la caché, lo devolvemos
+        }
+
+        var repoUser =  localRepository.getById(id) //Si no, buscamos en el repositorio local
+                .doOnSuccess(user -> cache.put(id, user))   //En caso de encontrarlo, lo guardamos en la caché y localUser toma el valor de Maybe.just(usuarioEncontradoEnLocal)
+                .switchIfEmpty(apiRepository.getById(id))   //Si no está en local, lo buscamos en el repositorio remoto
+                .doOnSuccess(user -> {  //En caso de encontrarlo, lo guardamos en local y en la caché y localUser toma el valor de Maybe.just(usuarioEncontradoEnAPI)
+                    localRepository.save(user);
+                    cache.put(id, user);
+                })
+                .switchIfEmpty(Maybe.error(new UserException("El usuario no se ha encontrado en la caché ni en la base de datos local ni en la API")));
+                //En caso de no encontrarlo tampoco en la API, lanzamos el error
+
+        return repoUser;
     }
 
     @Override
     public Single<User> save(User user) {
-        return null;
+        logger.debug("SERVICE: Guardando usuario");
+
+        var savedUser = apiRepository.save(user)    //Intentamos guardar el usuario en remoto
+                .doOnSuccess(apiUser -> {   //En caso de éxito,
+                    localRepository.save(apiUser);  //Lo guardamos en local (ya con el id que nos ha generado la API)
+                    cache.put(apiUser.getId(), apiUser);    //Y lo guardamos en la caché
+                }).doOnError(error -> { //En caso de que falle,
+                    logger.error("No se ha podido guardar el usuario", error);  //Lanzamos un error
+                });
+
+        return savedUser;
     }
 
     @Override
     public Single<User> update(User user) {
-        return null;
+        logger.debug("SERVICE: Actualizando usuario");
+
+        var updatedUser = apiRepository.update(user) //Intentamos guardar el usuario en remoto
+                .doOnSuccess(apiUser -> {   //En caso de éxito,
+                    localRepository.update(apiUser);    //Lo actualizamos en local
+                    cache.put(apiUser.getId(), apiUser);    // Y lo actualizamos en la caché
+                }).doOnError(error -> { //En caso de que falle,
+                    logger.error("No se ha podido actualizar el usuario", error);   //Lanzamos un error
+                });
+
+        return updatedUser;
     }
 
     @Override
-    public Single<User> deleteById(Long aLong) {
-        return null;
+    public Single<User> deleteById(Long id) {
+        logger.debug("SERVICE: Eliminando usuario");
+
+        var deletedUser = apiRepository.deleteById(id)
+                .doOnSuccess(apiUser -> {
+                    localRepository.deleteById(apiUser.getId());
+                    cache.invalidate(apiUser.getId());
+                    logger.info("Usuario eliminado correctamente");
+                }).doOnError(error -> {
+                    logger.error("No se ha podido eliminar el usuario", error);
+                });
+
+        return deletedUser;
     }
 
     @Override
-    public void fileWrite(List<User> usersList, String filePath) throws StorageException {
+    public Single<Integer> fileWrite(List<User> usersList, String filePath) throws StorageException {
+        return storage.fileWrite(usersList, filePath);
+    }
+
+    public Single<Boolean> syncLocalDataBase() {
+        logger.debug("SERVICE: Refrescando la base de datos local");
+
+        localRepository.deleteAll();
+
+        return apiRepository.getAll().map(remoteUsers -> {
+            for (User user : remoteUsers) {
+                localRepository.save(user);
+            }
+            return true;
+        })
+                .onErrorReturn( error -> {
+                            logger.error(error.getMessage());
+                            return false;
+                        }
+                );
+        }
+
 
     }
-}
+
