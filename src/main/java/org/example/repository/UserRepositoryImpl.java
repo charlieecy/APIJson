@@ -50,6 +50,7 @@ public class UserRepositoryImpl implements UserRepository {
                     .stream()
                     .map(Mapper::entityToUser)
                     .toList();
+            logger.info("SERVICE: base de datos local sincronizada");
             return just(userList);
         } catch (Exception ex) {
             return Single.error(ex);

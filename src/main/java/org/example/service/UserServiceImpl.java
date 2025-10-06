@@ -150,6 +150,7 @@ public class UserServiceImpl implements UserService {
         logger.debug("SERVICE: Refrescando la base de datos local");
 
         localRepository.deleteAll();
+        logger.debug("SERVICE: Descargando usuarios desde la API");
         return remoteRepository.getAll()
                 .map(users -> {
                     for(User user : users) {    //De esta forma, si salta una excepción de validación en alguno de los
@@ -161,6 +162,7 @@ public class UserServiceImpl implements UserService {
                             logger.error(e.getMessage());
                         }
                     }
+                    logger.debug("Base de datos local sincronizada");
                     return true;
                 })
                 .onErrorReturn(error ->{
