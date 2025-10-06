@@ -71,15 +71,16 @@ public class UserServiceImpl implements UserService {
             return Maybe.just(cacheUser);   //Si está en la caché, lo devolvemos
         }
 
-        var repoUser =  localRepository.getById(id) //Si no, buscamos en el repositorio local
-                .doOnSuccess(user -> cache.put(id, user))   //En caso de encontrarlo, lo guardamos en la caché y localUser toma el valor de Maybe.just(usuarioEncontradoEnLocal)
-                .switchIfEmpty(remoteRepository.getById(id))   //Si no está en local, lo buscamos en el repositorio remoto
-                .doOnSuccess(user -> {  //En caso de encontrarlo, lo guardamos en local y en la caché y localUser toma el valor de Maybe.just(usuarioEncontradoEnAPI)
-                    localRepository.save(user);
-                    cache.put(id, user);
-                })
-                .switchIfEmpty(Maybe.error(new UserException("El usuario no se ha encontrado en la caché ni en la base de datos local ni en la API")));
-                //En caso de no encontrarlo tampoco en la API, lanzamos el error
+        var repoUser =  localRepository.getById(id) //Si no está en caché, buscamos en repositorio local
+                .doOnSuccess(user -> cache.put(id, user)) //En caso de estar, lo ponemos en la caché y repoUser toma el valor del usuario encontrado
+                .switchIfEmpty(Maybe.defer(() ->    //En caso de no estar (localRepository.getById(id) nos devuelve un Maybe.empty()),
+                        remoteRepository.getById(id)    //Buscamos en la API
+                                .doOnSuccess(user -> {  //En caso de estar,
+                                    localRepository.save(user); //Guardamos en local
+                                    cache.put(id, user);    //Y ponemos en la caché
+                                })
+                ))  //Y, por último, en caso de tampoco estar en la API, devolvemos el error lanzando una excepción
+                .switchIfEmpty(Maybe.error(new UserException("El usuario no se ha encontrado en caché, local ni remoto")));
 
         return repoUser;
     }

@@ -34,8 +34,6 @@ dependencies {
     testAnnotationProcessor("org.projectlombok:lombok:1.18.32")
 
     // Mockito
-    testImplementation("org.mockito:mockito-junit-jupiter:5.19.0")
-    testImplementation("org.mockito:mockito-core:5.19.0")
     testImplementation("org.mockito:mockito-junit-jupiter:5.12.0")
     testImplementation("org.mockito:mockito-core:5.12.0")
     testImplementation("io.projectreactor:reactor-test:3.6.7")

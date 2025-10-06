@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Tests correctos" tests="12" skipped="0" failures="0" errors="0" timestamp="2025-10-06T09:43:59.994Z" hostname="HPCARLOS" time="0.248">
+  <properties/>
+  <testcase name="Guardar usuario ok" classname="org.example.service.UserServiceImplTest$CorrectTests" time="0.017"/>
+  <testcase name="getById() no encuentra en caché ni en local, sí en la API" classname="org.example.service.UserServiceImplTest$CorrectTests" time="0.02"/>
+  <testcase name="getById() no encuentra en caché y sí en local" classname="org.example.service.UserServiceImplTest$CorrectTests" time="0.014"/>
+  <testcase name="getById() encuentra en caché" classname="org.example.service.UserServiceImplTest$CorrectTests" time="0.007"/>
+  <testcase name="Sincronizar base de datos local ok" classname="org.example.service.UserServiceImplTest$CorrectTests" time="0.011"/>
+  <testcase name="Escribir en fichero ok" classname="org.example.service.UserServiceImplTest$CorrectTests" time="0.015"/>
+  <testcase name="Borrar usuario ok" classname="org.example.service.UserServiceImplTest$CorrectTests" time="0.013"/>
+  <testcase name="getAll() devuelve la lista desde remoto" classname="org.example.service.UserServiceImplTest$CorrectTests" time="0.04"/>
+  <testcase name="getAll() devuelve la lista desde local" classname="org.example.service.UserServiceImplTest$CorrectTests" time="0.015"/>
+  <testcase name="Actualizar usuario ok" classname="org.example.service.UserServiceImplTest$CorrectTests" time="0.025"/>
+  <testcase name="Sincronizar la base de datos local ignora errores de validación en un usuario" classname="org.example.service.UserServiceImplTest$CorrectTests" time="0.019"/>
+  <testcase name="getAll() devuelve una lista vacía" classname="org.example.service.UserServiceImplTest$CorrectTests" time="0.009"/>
+  <system-out><![CDATA[11:44:00.000 [Test worker] DEBUG org.example.service.UserServiceImpl -- SERVICE: Guardando usuario
+11:44:00.068 [Test worker] DEBUG org.example.service.UserServiceImpl -- SERVICE: Refrescando la base de datos local
+11:44:00.100 [Test worker] DEBUG org.example.service.UserServiceImpl -- SERVICE: Eliminando usuario
+11:44:00.103 [Test worker] INFO org.example.service.UserServiceImpl -- Usuario eliminado correctamente
+11:44:00.140 [Test worker] DEBUG org.example.service.UserServiceImpl -- SERVICE: Obteniendo todos los usuarios
+11:44:00.145 [Test worker] INFO org.example.service.UserServiceImpl -- Usuarios cargados desde la API y guardados en la base de datos local
+11:44:00.176 [Test worker] DEBUG org.example.service.UserServiceImpl -- SERVICE: Obteniendo todos los usuarios
+11:44:00.202 [Test worker] DEBUG org.example.service.UserServiceImpl -- SERVICE: Actualizando usuario
+11:44:00.223 [Test worker] DEBUG org.example.service.UserServiceImpl -- SERVICE: Refrescando la base de datos local
+11:44:00.227 [Test worker] ERROR org.example.service.UserServiceImpl -- Usuario no válido
+11:44:00.240 [Test worker] DEBUG org.example.service.UserServiceImpl -- SERVICE: Obteniendo todos los usuarios
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
