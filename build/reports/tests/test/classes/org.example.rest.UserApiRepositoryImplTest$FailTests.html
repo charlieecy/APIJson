@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta http-equiv="x-ua-compatible" content="IE=edge"/>
+<title>Test results - Tests incorrectos</title>
+<link href="../css/base-style.css" rel="stylesheet" type="text/css"/>
+<link href="../css/style.css" rel="stylesheet" type="text/css"/>
+<script src="../js/report.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="content">
+<h1>Tests incorrectos</h1>
+<div class="breadcrumbs">
+<a href="../index.html">all</a> &gt; 
+<a href="../packages/org.example.rest.html">org.example.rest</a> &gt; UserApiRepositoryImplTest$FailTests</div>
+<div id="summary">
+<table>
+<tr>
+<td>
+<div class="summaryGroup">
+<table>
+<tr>
+<td>
+<div class="infoBox" id="tests">
+<div class="counter">8</div>
+<p>tests</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="failures">
+<div class="counter">0</div>
+<p>failures</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="ignored">
+<div class="counter">0</div>
+<p>ignored</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="duration">
+<div class="counter">2.811s</div>
+<p>duration</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</td>
+<td>
+<div class="infoBox success" id="successRate">
+<div class="percent">100%</div>
+<p>successful</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="tab-container">
+<ul class="tabLinks">
+<li>
+<a href="#">Tests</a>
+</li>
+<li>
+<a href="#">Standard output</a>
+</li>
+<li>
+<a href="#">Standard error</a>
+</li>
+</ul>
+<div class="tab">
+<h2>Tests</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Method name</th>
+<th>Duration</th>
+<th>Result</th>
+</tr>
+</thead>
+<tr>
+<td class="success">deleteById() lanza error si la API falla</td>
+<td class="success">deleteUserDeleteFails()</td>
+<td class="success">0.009s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">deleteById() lanza error si el usuario no existe (GET 404)</td>
+<td class="success">deleteUserNotFound()</td>
+<td class="success">0.109s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">getAll() lanza error si la API falla</td>
+<td class="success">getAllApiError()</td>
+<td class="success">0.005s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">getById() no encuentra al usuario (404)</td>
+<td class="success">getByIdNotFound404()</td>
+<td class="success">2.644s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">getById() no encuentra al usuario por error distinto de 404</td>
+<td class="success">getByIdOtherError()</td>
+<td class="success">0.013s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">save() lanza error si la API falla</td>
+<td class="success">saveApiError()</td>
+<td class="success">0.007s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">update() lanza error si la API falla</td>
+<td class="success">updateApiError()</td>
+<td class="success">0.006s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">update() lanza error si el usuario no existe (404)</td>
+<td class="success">updateUserNotFound()</td>
+<td class="success">0.018s</td>
+<td class="success">passed</td>
+</tr>
+</table>
+</div>
+<div class="tab">
+<h2>Standard output</h2>
+<span class="code">
+<pre>12:38:29.379 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Usuario con id 1 no encontrado: Mock for Response, hashCode: 463917461
+12:38:29.397 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al buscar el usuario con id 1: No se ha encontrado al usuario con id 1
+12:38:29.739 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: El usuario con id 1 no existe: Mock for Response, hashCode: 52212488
+12:38:29.741 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al eliminar el usuario No existe el usuario con id 1
+12:38:29.843 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al buscar el usuario con id 1: Mock for Response, hashCode: 1553088064
+12:38:29.845 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al buscar el usuario con id 1: Error en la API al buscar el usuario con id: 1
+12:38:29.871 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: El usuario a actualizar no existe: Mock for Response, hashCode: 1270805257
+12:38:29.873 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al actualizar el usuario No existe el usuario a actualizar: {}Mock for Response, hashCode: 1270805257
+12:38:29.879 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error al buscar todos los usuarios Mock for Response, hashCode: 1015543092
+12:38:29.879 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al buscar todos los usuarios Error al buscar todos los usuarios
+12:38:29.889 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error al eliminar el usuario: Mock for Response, hashCode: 982910741
+12:38:29.891 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al eliminar el usuario Error al eliminar el usuario: {}Mock for Response, hashCode: 982910741
+12:38:29.899 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error al guardar un usuario: Mock for Response, hashCode: 1645929191
+12:38:29.899 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al guardar un usuario: Error al guardar un usuario
+12:38:29.907 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error al actualizar el usuario: Mock for Response, hashCode: 1227991065
+12:38:29.907 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al actualizar el usuario Error en la API al actualizar el usuario: Mock for Response, hashCode: 1227991065
+</pre>
+</span>
+</div>
+<div class="tab">
+<h2>Standard error</h2>
+<span class="code">
+<pre>WARNING: A Java agent has been loaded dynamically (C:\Users\carlo\.gradle\caches\modules-2\files-2.1\net.bytebuddy\byte-buddy-agent\1.14.15\b4cc9d88d5de562bf75b3a54ab436ad01b3f72d\byte-buddy-agent-1.14.15.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+</pre>
+</span>
+</div>
+</div>
+<div id="footer">
+<p>
+<div>
+<label class="hidden" id="label-for-line-wrapping-toggle" for="line-wrapping-toggle">Wrap lines
+<input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
+</label>
+</div>Generated by 
+<a href="https://www.gradle.org">Gradle 8.14</a> at 6 oct 2025, 12:38:30</p>
+</div>
+</div>
+</body>
+</html>

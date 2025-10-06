@@ -1,5 +1,6 @@
 package org.example.dao;
 
+import org.jdbi.v3.sqlobject.config.RegisterConstructorMapper;
 import org.jdbi.v3.sqlobject.customizer.Bind;
 import org.jdbi.v3.sqlobject.customizer.BindBean;
 import org.jdbi.v3.sqlobject.statement.SqlQuery;
@@ -12,6 +13,7 @@ import java.util.Optional;
  * DAO para UserEntity, que realiza las operaciones CRUD sobre la base de datos local.
  * @see (UserEntity)
  */
+@RegisterConstructorMapper(UserEntity.class)
 public interface UserDao {
 
     /**
@@ -46,7 +48,7 @@ public interface UserDao {
      * @see (UserEntity)
      * @return 1 en caso de que se actualice correctamente, 0 en caso contrario.
      */
-    @SqlUpdate("UPDATE users SET id = :id, name = :name, username = :username, email = :email, created_at = :createdAt, updated_at = :uptadetAt WHERE id = :id")
+    @SqlUpdate("UPDATE users SET id = :id, name = :name, username = :username, email = :email, created_at = :createdAt, updated_at = :updatedAt WHERE id = :id")
     int update(@BindBean UserEntity entity);
 
     /**
@@ -62,7 +64,7 @@ public interface UserDao {
      * Sentencia SQL para borrar todos los usuarios de la base de datos.
      * @return el número de filas de la tabla users borradas.
      */
-    @SqlUpdate("DELETE * FROM users")
+    @SqlUpdate("DELETE FROM users")
     int deleteAll();
 
 }

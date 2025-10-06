@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Tests incorrectos" tests="8" skipped="0" failures="0" errors="0" timestamp="2025-10-06T10:38:27.065Z" hostname="HPCARLOS" time="2.839">
+  <properties/>
+  <testcase name="getById() no encuentra al usuario (404)" classname="org.example.rest.UserApiRepositoryImplTest$FailTests" time="2.644"/>
+  <testcase name="deleteById() lanza error si el usuario no existe (GET 404)" classname="org.example.rest.UserApiRepositoryImplTest$FailTests" time="0.109"/>
+  <testcase name="getById() no encuentra al usuario por error distinto de 404" classname="org.example.rest.UserApiRepositoryImplTest$FailTests" time="0.013"/>
+  <testcase name="update() lanza error si el usuario no existe (404)" classname="org.example.rest.UserApiRepositoryImplTest$FailTests" time="0.018"/>
+  <testcase name="getAll() lanza error si la API falla" classname="org.example.rest.UserApiRepositoryImplTest$FailTests" time="0.005"/>
+  <testcase name="deleteById() lanza error si la API falla" classname="org.example.rest.UserApiRepositoryImplTest$FailTests" time="0.009"/>
+  <testcase name="save() lanza error si la API falla" classname="org.example.rest.UserApiRepositoryImplTest$FailTests" time="0.007"/>
+  <testcase name="update() lanza error si la API falla" classname="org.example.rest.UserApiRepositoryImplTest$FailTests" time="0.006"/>
+  <system-out><![CDATA[12:38:29.379 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Usuario con id 1 no encontrado: Mock for Response, hashCode: 463917461
+12:38:29.397 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al buscar el usuario con id 1: No se ha encontrado al usuario con id 1
+12:38:29.739 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: El usuario con id 1 no existe: Mock for Response, hashCode: 52212488
+12:38:29.741 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al eliminar el usuario No existe el usuario con id 1
+12:38:29.843 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al buscar el usuario con id 1: Mock for Response, hashCode: 1553088064
+12:38:29.845 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al buscar el usuario con id 1: Error en la API al buscar el usuario con id: 1
+12:38:29.871 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: El usuario a actualizar no existe: Mock for Response, hashCode: 1270805257
+12:38:29.873 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al actualizar el usuario No existe el usuario a actualizar: {}Mock for Response, hashCode: 1270805257
+12:38:29.879 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error al buscar todos los usuarios Mock for Response, hashCode: 1015543092
+12:38:29.879 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al buscar todos los usuarios Error al buscar todos los usuarios
+12:38:29.889 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error al eliminar el usuario: Mock for Response, hashCode: 982910741
+12:38:29.891 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al eliminar el usuario Error al eliminar el usuario: {}Mock for Response, hashCode: 982910741
+12:38:29.899 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error al guardar un usuario: Mock for Response, hashCode: 1645929191
+12:38:29.899 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al guardar un usuario: Error al guardar un usuario
+12:38:29.907 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error al actualizar el usuario: Mock for Response, hashCode: 1227991065
+12:38:29.907 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al actualizar el usuario Error en la API al actualizar el usuario: Mock for Response, hashCode: 1227991065
+]]></system-out>
+  <system-err><![CDATA[WARNING: A Java agent has been loaded dynamically (C:\Users\carlo\.gradle\caches\modules-2\files-2.1\net.bytebuddy\byte-buddy-agent\1.14.15\b4cc9d88d5de562bf75b3a54ab436ad01b3f72d\byte-buddy-agent-1.14.15.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

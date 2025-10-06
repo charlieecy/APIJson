@@ -3,7 +3,6 @@ package org.example.rest;
 
 import io.reactivex.rxjava3.core.Maybe;
 import io.reactivex.rxjava3.core.Single;
-import org.example.config.Config;
 import org.example.exceptions.APIException;
 import org.example.mapper.Mapper;
 import org.example.models.User;
