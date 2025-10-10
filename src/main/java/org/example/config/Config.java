@@ -1,5 +1,7 @@
 package org.example.config;
 
+import com.github.benmanes.caffeine.cache.Cache;
+import org.example.database.JDBIManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -20,7 +22,7 @@ public class Config {
 
 
     /**
-     * Constructor privado que carga el archivo de propiedades o, en caso de fallo, aplica propiedades por defecto.
+     * Constructor privado que carga el archivo de propiedades o, en caso de fallo, aplica propiedades por defecto {@link #setDefaults()}.
      */
     private Config() {
         logger.debug("CONFIG: Intentando leer el archivo de propiedades");
@@ -62,12 +64,16 @@ public class Config {
 
         properties.setProperty("database.url", "jdbc:h2:mem:usuarios;DB_CLOSE_DELAY=-1");
         properties.setProperty("database.init.tables", "true");
+        properties.setProperty("api.url", "https://jsonplaceholder.typicode.com/");
+        properties.setProperty("cache.size", "5");
+        properties.setProperty("cache.expiration.time", "5");
+
     }
 
     /**
      * Obtiene la URL de la base de datos del archivo de propiedades.
-     *
      * @return la URL.
+     * @see JDBIManager
      */
     public String getDatabaseUrl() {
         logger.debug("CONFIG: Obteniendo URL de la base de datos del archivo de propiedades");
@@ -77,8 +83,8 @@ public class Config {
 
     /**
      * Obtiene el valor de la propiedad database.init.tables del archivo de propiedades.
-     *
      * @return true si se deben crear tablas, false en caso contrario.
+     * @see JDBIManager
      */
     public boolean initTables() {
         logger.debug("CONFIG: Obteniendo init.tables del archivo de propiedades");
@@ -86,18 +92,33 @@ public class Config {
         return Boolean.parseBoolean(properties.getProperty("database.init.tables"));
     }
 
+    /**
+     * Obtiene la URL de la API del archivo de propiedades.
+     *
+     * @return la URL.
+     */
     public String getApiURL(){
         logger.debug("CONFIG: Obteniendo URL de la API del archivo de propiedades");
 
         return properties.getProperty("api.url");
     }
 
+    /**
+     * Obtiene el tamaño máximo de la caché del archivo de propiedades.
+     * @return el tamaño máximo.
+     * @see Cache
+     */
     public long getCacheSize() {
         logger.debug("CONFIG: Obteniendo tamaño de la caché del archivo de propiedades");
 
         return Long.parseLong(properties.getProperty("cache.size"));
     }
 
+    /**
+     * Obtiene el tiempo de expiración de la caché del archivo de propiedades.
+     * @return el tiempo de expiración.
+     * @see Cache
+     */
     public long getCacheExpirationTime() {
         logger.debug("CONFIG: Obteniendo tiempo de expiración de la caché del archivo de propiedades");
 

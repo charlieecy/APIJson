@@ -5,6 +5,8 @@ package org.example.exceptions;
  * @see Exception
  * @see DatabaseException
  * @see StorageException
+ * @see APIException
+ * @see ValidationException
  */
 public class UserException extends Exception {
     public UserException(String message){

@@ -5,10 +5,12 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.example.models.User;
 
 /**
  * Clase que representa el modelo de usuario, para poder enlazar (bind) los datos que
  * la API nos devuelve en formato .JSON con tipos de Java.
+ * @see User
  */
 @Data
 @AllArgsConstructor

@@ -2,10 +2,8 @@ package org.example.repository;
 
 import io.reactivex.rxjava3.core.Maybe;
 import io.reactivex.rxjava3.core.Single;
-import lombok.AllArgsConstructor;
 import org.example.dao.UserDao;
 import org.example.dao.UserEntity;
-import org.example.database.JDBIManager;
 import org.example.exceptions.DatabaseException;
 import org.example.mapper.Mapper;
 import org.example.models.User;
@@ -22,7 +20,7 @@ import static io.reactivex.rxjava3.core.Single.just;
  * a la base de datos local.
  * @see CRUDRepository
  * @see UserRepository
- * @see org.example.dao.UserDao
+ * @see UserDao
  */
 public class UserRepositoryImpl implements UserRepository {
     private final Logger logger = LoggerFactory.getLogger(UserRepositoryImpl.class);
@@ -170,6 +168,9 @@ public class UserRepositoryImpl implements UserRepository {
 
     }
 
+    /**
+     * Elimina todos los usuarios de la base de datos local
+     */
     public Single<Integer> deleteAll() {
         logger.debug("REPOSITORY: Eliminando todos los usuarios");
 

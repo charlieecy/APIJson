@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="Tests correctos" tests="5" skipped="0" failures="0" errors="0" timestamp="2025-10-06T10:38:29.915Z" hostname="HPCARLOS" time="0.036">
+<testsuite name="Tests correctos" tests="5" skipped="0" failures="0" errors="0" timestamp="2025-10-06T14:18:27.436Z" hostname="HPCARLOS" time="0.104">
   <properties/>
-  <testcase name="save ok" classname="org.example.rest.UserApiRepositoryImplTest$CorrectTests" time="0.009"/>
-  <testcase name="getById ok" classname="org.example.rest.UserApiRepositoryImplTest$CorrectTests" time="0.005"/>
-  <testcase name="deleteById ok" classname="org.example.rest.UserApiRepositoryImplTest$CorrectTests" time="0.006"/>
-  <testcase name="update ok" classname="org.example.rest.UserApiRepositoryImplTest$CorrectTests" time="0.005"/>
-  <testcase name="getAll ok" classname="org.example.rest.UserApiRepositoryImplTest$CorrectTests" time="0.006"/>
+  <testcase name="save ok" classname="org.example.rest.UserApiRepositoryImplTest$CorrectTests" time="0.017"/>
+  <testcase name="getById ok" classname="org.example.rest.UserApiRepositoryImplTest$CorrectTests" time="0.031"/>
+  <testcase name="deleteById ok" classname="org.example.rest.UserApiRepositoryImplTest$CorrectTests" time="0.013"/>
+  <testcase name="update ok" classname="org.example.rest.UserApiRepositoryImplTest$CorrectTests" time="0.017"/>
+  <testcase name="getAll ok" classname="org.example.rest.UserApiRepositoryImplTest$CorrectTests" time="0.011"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

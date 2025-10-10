@@ -41,7 +41,7 @@
 </td>
 <td>
 <div class="infoBox" id="duration">
-<div class="counter">2.811s</div>
+<div class="counter">3.092s</div>
 <p>duration</p>
 </div>
 </td>
@@ -84,49 +84,49 @@
 <tr>
 <td class="success">deleteById() lanza error si la API falla</td>
 <td class="success">deleteUserDeleteFails()</td>
-<td class="success">0.009s</td>
+<td class="success">0.010s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
-<td class="success">deleteById() lanza error si el usuario no existe (GET 404)</td>
+<td class="success">deleteById() lanza error si el usuario no existe (404)</td>
 <td class="success">deleteUserNotFound()</td>
-<td class="success">0.109s</td>
+<td class="success">0.091s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">getAll() lanza error si la API falla</td>
 <td class="success">getAllApiError()</td>
-<td class="success">0.005s</td>
+<td class="success">0.009s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">getById() no encuentra al usuario (404)</td>
 <td class="success">getByIdNotFound404()</td>
-<td class="success">2.644s</td>
+<td class="success">2.940s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">getById() no encuentra al usuario por error distinto de 404</td>
 <td class="success">getByIdOtherError()</td>
-<td class="success">0.013s</td>
+<td class="success">0.008s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">save() lanza error si la API falla</td>
 <td class="success">saveApiError()</td>
-<td class="success">0.007s</td>
+<td class="success">0.011s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">update() lanza error si la API falla</td>
 <td class="success">updateApiError()</td>
-<td class="success">0.006s</td>
+<td class="success">0.011s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">update() lanza error si el usuario no existe (404)</td>
 <td class="success">updateUserNotFound()</td>
-<td class="success">0.018s</td>
+<td class="success">0.012s</td>
 <td class="success">passed</td>
 </tr>
 </table>
@@ -134,22 +134,22 @@
 <div class="tab">
 <h2>Standard output</h2>
 <span class="code">
-<pre>12:38:29.379 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Usuario con id 1 no encontrado: Mock for Response, hashCode: 463917461
-12:38:29.397 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al buscar el usuario con id 1: No se ha encontrado al usuario con id 1
-12:38:29.739 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: El usuario con id 1 no existe: Mock for Response, hashCode: 52212488
-12:38:29.741 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al eliminar el usuario No existe el usuario con id 1
-12:38:29.843 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al buscar el usuario con id 1: Mock for Response, hashCode: 1553088064
-12:38:29.845 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al buscar el usuario con id 1: Error en la API al buscar el usuario con id: 1
-12:38:29.871 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: El usuario a actualizar no existe: Mock for Response, hashCode: 1270805257
-12:38:29.873 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al actualizar el usuario No existe el usuario a actualizar: {}Mock for Response, hashCode: 1270805257
-12:38:29.879 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error al buscar todos los usuarios Mock for Response, hashCode: 1015543092
-12:38:29.879 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al buscar todos los usuarios Error al buscar todos los usuarios
-12:38:29.889 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error al eliminar el usuario: Mock for Response, hashCode: 982910741
-12:38:29.891 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al eliminar el usuario Error al eliminar el usuario: {}Mock for Response, hashCode: 982910741
-12:38:29.899 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error al guardar un usuario: Mock for Response, hashCode: 1645929191
-12:38:29.899 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al guardar un usuario: Error al guardar un usuario
-12:38:29.907 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error al actualizar el usuario: Mock for Response, hashCode: 1227991065
-12:38:29.907 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al actualizar el usuario Error en la API al actualizar el usuario: Mock for Response, hashCode: 1227991065
+<pre>16:18:26.890 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Usuario con id 1 no encontrado: Mock for Response, hashCode: 463917461
+16:18:26.921 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al buscar el usuario con id 1: No se ha encontrado al usuario con id 1
+16:18:27.257 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: El usuario con id 1 no existe: Mock for Response, hashCode: 52212488
+16:18:27.260 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al eliminar el usuario No existe el usuario con id 1
+16:18:27.350 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al buscar el usuario con id 1: Mock for Response, hashCode: 1553088064
+16:18:27.350 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al buscar el usuario con id 1: Error en la API al buscar el usuario con id: 1
+16:18:27.367 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: El usuario a actualizar no existe: Mock for Response, hashCode: 1270805257
+16:18:27.370 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al actualizar el usuario No existe el usuario a actualizar: {}Mock for Response, hashCode: 1270805257
+16:18:27.381 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error al buscar todos los usuarios Mock for Response, hashCode: 1015543092
+16:18:27.381 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al buscar todos los usuarios Error al buscar todos los usuarios
+16:18:27.392 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error al eliminar el usuario: Mock for Response, hashCode: 982910741
+16:18:27.392 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al eliminar el usuario Error al eliminar el usuario: {}Mock for Response, hashCode: 982910741
+16:18:27.406 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error al guardar un usuario: Mock for Response, hashCode: 1645929191
+16:18:27.409 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al guardar un usuario: Error al guardar un usuario
+16:18:27.422 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error al actualizar el usuario: Mock for Response, hashCode: 1227991065
+16:18:27.424 [Test worker] ERROR org.example.rest.UserApiRepositoryImpl -- APIRepository: Error en la API al actualizar el usuario Error en la API al actualizar el usuario: Mock for Response, hashCode: 1227991065
 </pre>
 </span>
 </div>
@@ -171,7 +171,7 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 <input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
 </label>
 </div>Generated by 
-<a href="https://www.gradle.org">Gradle 8.14</a> at 6 oct 2025, 12:38:30</p>
+<a href="https://www.gradle.org">Gradle 8.14</a> at 6 oct 2025, 16:18:28</p>
 </div>
 </div>
 </body>

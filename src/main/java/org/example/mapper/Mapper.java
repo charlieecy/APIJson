@@ -15,8 +15,8 @@ public class Mapper {
      * Transforma un UserEntity en User.
      * @param entity la entidad a transformar.
      * @return la entidad transformada a modelo.
-     * @see (User)
-     * @see (UserEntity)
+     * @see User
+     * @see UserEntity
      */
     public static User entityToUser(UserEntity entity) {
         User user = new User(
@@ -32,8 +32,8 @@ public class Mapper {
      * Transforma un User en UserEntity.
      * @param user el modelo a transformar.
      * @return el modelo transformado a entidad.
-     * @see (User)
-     * @see (UserEntity)
+     * @see User
+     * @see UserEntity
      */
     public static UserEntity userToEntity(User user) {
         UserEntity entity = new UserEntity(
@@ -47,6 +47,13 @@ public class Mapper {
         return entity;
     }
 
+    /**
+     * Transforma un UserApiEntity (DTO) en un User (modelo).
+     * @param userApiEntity la entidad a transformar.
+     * @return el DTO transformado a modelo.
+     * @see UserApiEntity
+     * @see User
+     */
     public static User jsonToUser (UserApiEntity userApiEntity){
         User user = new User(
                 userApiEntity.getId(),
@@ -57,6 +64,13 @@ public class Mapper {
         return user;
     }
 
+    /**
+     * Transforma un User (modelo) en un UserApiEntity (DTO).
+     * @param user el modelo a transformar.
+     * @return el modelo transformado a DTO.
+     * @see User
+     * @see UserApiEntity
+     */
     public static UserApiEntity userToJson (User user){
         UserApiEntity userApiEntity = new UserApiEntity(
                 user.getId(),

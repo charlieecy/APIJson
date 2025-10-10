@@ -12,6 +12,11 @@ import org.slf4j.LoggerFactory;
 
 import java.util.List;
 
+/**
+ * Clase que representa el repositorio que interactúa con la API. Lleva inyectado el DAO que realiza
+ * las peticiones HTTP a la API.
+ * @see UserApiDAO
+ */
 public class UserApiRepositoryImpl implements UserRepository {
     private final UserApiDAO userApiDAO;
     private final Logger logger = LoggerFactory.getLogger(UserApiRepositoryImpl.class);
@@ -20,7 +25,10 @@ public class UserApiRepositoryImpl implements UserRepository {
         this.userApiDAO = userApiDAO;
     }
 
-
+    /**
+     * Devuelve todos los usuarios que hay en la API.
+     * @return la lista de usuarios.
+     */
     @Override
     public Single<List<User>> getAll() {
         var call = userApiDAO.getAll();
